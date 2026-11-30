@@ -1,4 +1,3 @@
-servicosRoutes
 import { Router } from 'express';
 import { getServicos, getServicosById, createServicos, updateServicos, deleteServicos } from '../controllers/servicosController.js';
 
