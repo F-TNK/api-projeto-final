@@ -51,6 +51,15 @@ app.use('/api/usuarios', usuariosRoutes);
 app.use((req, res) => {
   res.status(404).json({ erro: `Rota ${req.method} ${req.path} não existe` });
 });
+app.use((err, req, res, next) => {
+  console.error('ERRO CAPTURADO:', err); // <-- Olhe o terminal para ver a mensagem real
+
+  if (err instanceof ErroApi) {
+    return res.status(err.status).json({ mensagem: err.message, detalhes: err.detalhes });
+  }
+
+  return res.status(500).json({ mensagem: 'Erro interno do servidor' });
+});
 
 // Tratamento de erros: sempre o último app.use. Todo erro sai no mesmo formato.
 app.use((erro, req, res, next) => {
