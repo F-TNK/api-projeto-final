@@ -1,6 +1,7 @@
 // app.js: monta a aplicação Express (rotas, middlewares).
 // Quem liga o servidor é o server.js. Separar os dois facilita testes e o deploy.
 import express from "express";
+import cors from 'cors';
 import categoriasRoutes from './routes/categoriasRoutes.js';
 import servicosRoutes from './routes/servicosRoutes.js';
 import usuariosRoutes from './routes/usuariosRoutes.js';
@@ -10,6 +11,8 @@ import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
+// Libera o front-end (outro endereço) para chamar a API
+app.use(cors());
 // Permite receber JSON no corpo das requisições (usaremos no próximo encontro)
 app.use(express.json());
 
@@ -41,10 +44,15 @@ app.get("/", (req, res) => {
       'POST /api/usuarios',
       'PUT /api/usuarios/:id',
       'DELETE /api/usuarios/:id',
+
+      'POST /api/auth/cadastro',
+      'POST /api/auth/login',
+      'GET /api/auth/me',
     ],
   });
 });
 
+app.use('/api/auth', authRoutes);
 app.use('/api/categorias', categoriasRoutes);
 app.use('/api/servicos', servicosRoutes);
 app.use('/api/usuarios', usuariosRoutes);
